@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Utilidade Pública - Portal de Serviços</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --bg-white: #ffffff;
+      --shadow: 0 10px 25px rgba(0,0,0,0.1);
+      --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+      --border-radius: 16px;
+      --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      background: linear-gradient(45deg, #fff, #f0f8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-section {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.95);
+      color: var(--text-dark);
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      background: white;
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 1.2rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.9);
+      color: var(--text-dark);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .link-card {
+      background: var(--bg-white);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient);
+    }
+
+    .link-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .link-card .icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .link-card h3 {
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .link-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .link-card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .link-card .external-link {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: var(--text-light);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .link-card:hover .external-link {
+      opacity: 1;
+    }
+
+    .stats-section {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 2rem;
+    }
+
+    .floating-buttons {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 1000;
+    }
+
+    .floating-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .floating-btn.suggestions {
+      background: var(--gradient);
+    }
+
+    .floating-btn.add-link {
+      background: var(--gradient-accent);
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .modal-header h2 {
+      color: var(--text-dark);
+      font-size: 1.5rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-dark);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .icon-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+      gap: 0.5rem;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .icon-option {
+      padding: 0.8rem;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .icon-option:hover,
+    .icon-option.selected {
+      border-color: var(--primary-color);
+      background: rgba(102, 126, 234, 0.1);
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .error-message {
+      background: #fbdada;
+      color: #c53030;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .manage-links-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .manage-links-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #edf2f7;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .manage-links-list-item:last-child {
+      border-bottom: none;
+    }
+
+    .manage-links-list-item .delete-btn {
+      background: #e53e3e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .manage-links-list-item .delete-btn:hover {
+      background: #c53030;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .search-section {
+        padding: 1.5rem;
+      }
+
+      .links-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .floating-buttons {
+        bottom: 1rem;
+        right: 1rem;
+      }
+
+      .modal-content {
+        margin: 1rem;
+        width: calc(100% - 2rem);
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header fade-in">
+      <h1><i class="fas fa-link"></i> Portal de Serviços Públicos</h1>
+      <p>Acesso rápido e fácil aos principais serviços e utilidades públicas</p>
+    </header>
+
+    <section class="search-section fade-in">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Buscar serviços públicos..." />
+      </div>
+    </section>
+
+    <div class="controls fade-in">
+      <button class="btn btn-primary" onclick="openAddLinkModal()">
+        <i class="fas fa-plus"></i> Adicionar Link
+      </button>
+      <button class="btn btn-secondary" onclick="openSuggestionModal()">
+        <i class="fas fa-lightbulb"></i> Enviar Sugestão
+      </button>
+      <button class="btn btn-secondary" onclick="openManageLinksModal()">
+        <i class="fas fa-cog"></i> Gerenciar Links
+      </button>
+      <a href="https://script.google.com/macros/s/AKfycbxt8BkfYu7qjYZnZZbaslJT7hsa4JVKswYkZVOdRLOEav22A5K5w4Y3sErKztFQtgP-/exec" target="_blank" class="btn btn-secondary">
+        <i class="fas fa-chart-bar"></i> Ver Sugestões
+      </a>
+    </div>
+
+    <main class="links-grid" id="linksGrid">
+      </main>
+
+    <section class="stats-section fade-in">
+      <h3><i class="fas fa-chart-line"></i> Estatísticas de Uso</h3>
+      <p id="visitCounter">Carregando estatísticas...</p>
+    </section>
+  </div>
+
+  <div class="floating-buttons">
+    <button class="floating-btn suggestions" onclick="openSuggestionModal()" title="Enviar Sugestão">
+      <i class="fas fa-comment"></i>
+    </button>
+    <button class="floating-btn add-link" onclick="openAddLinkModal()" title="Adicionar Link">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+
+  <div class="modal" id="addLinkModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-plus-circle"></i> Adicionar Novo Link</h2>
+        <button class="close-btn" onclick="closeModal('addLinkModal')">&times;</button>
+      </div>
+      <div class="success-message" id="addLinkSuccess">
+        <i class="fas fa-check-circle"></i> Link adicionado com sucesso!
+      </div>
+      <form id="addLinkForm">
+        <div class="form-group">
+          <label for="linkTitle">Título do Serviço</label>
+          <input type="text" id="linkTitle" required placeholder="Ex: Agendamento RG">
+        </div>
+        <div class="form-group">
+          <label for="linkUrl">URL do Link</label>
+          <input type="url" id="linkUrl" required placeholder="https://exemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="linkDescription">Descrição (opcional)</label>
+          <input type="text" id="linkDescription" placeholder="Ex: Todos os dias às 18h">
+        </div>
+        <div class="form-group">
+          <label>Escolha um Ícone</label>
+          <div class="icon-selector" id="iconSelector">
+            <div class="icon-option selected" data-icon="fas fa-link"><i class="fas fa-link"></i></div>
+            <div class="icon-option" data-icon="fas fa-id-card"><i class="fas fa-id-card"></i></div>
+            <div class="icon-option" data-icon="fas fa-calendar"><i class="fas fa-calendar"></i></div>
+            <div class="icon-option" data-icon="fas fa-vote-yea"><i class="fas fa-vote-yea"></i></div>
+            <div class="icon-option" data-icon="fas fa-bus"><i class="fas fa-bus"></i></div>
+            <div class="icon-option" data-icon="fas fa-clipboard-list"><i class="fas fa-clipboard-list"></i></div>
+            <div class="icon-option" data-icon="fas fa-baby"><i class="fas fa-baby"></i></div>
+            <div class="icon-option" data-icon="fas fa-credit-card"><i class="fas fa-credit-card"></i></div>
+            <div class="icon-option" data-icon="fas fa-user-friends"><i class="fas fa-user-friends"></i></div>
+            <div class="icon-option" data-icon="fas fa-briefcase"><i class="fas fa-briefcase"></i></div>
+            <div class="icon-option" data-icon="fas fa-coins"><i class="fas fa-coins"></i></div>
+            <div class="icon-option" data-icon="fas fa-file-alt"><i class="fas fa-file-alt"></i></div>
+            <div class="icon-option" data-icon="fas fa-school"><i class="fas fa-school"></i></div>
+            <div class="icon-option" data-icon="fas fa-globe"><i class="fas fa-globe"></i></div>
+            <div class="icon-option" data-icon="fas fa-shield-alt"><i class="fas fa-shield-alt"></i></div>
+            <div class="icon-option" data-icon="fas fa-balance-scale"><i class="fas fa-balance-scale"></i></div>
+            <div class="icon-option" data-icon="fas fa-gavel"><i class="fas fa-gavel"></i></div>
+            <div class="icon-option" data-icon="fas fa-chart-bar"><i class="fas fa-chart-bar"></i></div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-save"></i> Salvar Link
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="suggestionModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-lightbulb"></i> Enviar Sugestão</h2>
+        <button class="close-btn" onclick="closeModal('suggestionModal')">&times;</button>
+      </div>
+      <div class="success-message" id="suggestionSuccess">
+        <i class="fas fa-check-circle"></i> Sugestão enviada com sucesso!
+      </div>
+      <form id="suggestionForm">
+        <div class="form-group">
+          <label for="suggestionName">Seu Nome</label>
+          <input type="text" id="suggestionName" required>
+        </div>
+        <div class="form-group">
+          <label for="suggestionText">Sua Sugestão</label>
+          <textarea id="suggestionText" rows="4" required placeholder="Descreva sua sugestão ou problema encontrado..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-paper-plane"></i> Enviar Sugestão
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="manageLinksModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-cogs"></i> Gerenciar Links</h2>
+        <button class="close-btn" onclick="closeModal('manageLinksModal')">&times;</button>
+      </div>
+      <div class="success-message" id="deleteLinkSuccess">
+        <i class="fas fa-check-circle"></i> Link removido com sucesso!
+      </div>
+      <div class="error-message" id="deleteLinkError">
+        <i class="fas fa-exclamation-triangle"></i> Não é possível remover este link. Ele é um link padrão.
+      </div>
+      <div class="manage-links-list" id="manageLinksList">
+        </div>
+      <div class="form-group" style="margin-top: 1.5rem;">
+        <button class="btn btn-secondary" style="width: 100%;" onclick="resetLinks()">
+          <i class="fas fa-undo"></i> Resetar para Links Padrão
+        </button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importLinks(event)">
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;" onclick="document.getElementById('importFile').click()">
+        <i class="fas fa-upload"></i> Importar Links (.json)
+      </button>
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;" onclick="exportLinks()">
+        <i class="fas fa-download"></i> Exportar Links (.json)
+      </button>
+    </div>
+  </div>
+
+
+  <script>
+    // Dados dos links (agora usando armazenamento local)
+    const defaultLinks = [
+      { id: 'rg', title: "Agendamento RG", url: "https://amcin.e-instituto.com.br/Vsoft.iDSPS.Agendamento/Agendamento", description: "Todos os dias às 18h", icon: "fas fa-id-card", isDefault: true },
+      { id: 'cras', title: "Agendamento CRAS", url: "https://agendasemasc.manaus.am.gov.br/", description: "", icon: "fas fa-calendar", isDefault: true },
+      { id: 'titulo-eleitor', title: "Agendamento Título de Eleitor", url: "https://www.tre-am.jus.br/servicos-eleitorais/agendamento/sistema-de-agendamento", description: "", icon: "fas fa-vote-yea", isDefault: true },
+      { id: 'sinetram', title: "Agendamento SINETRAM", url: "https://www.sinetram.com.br/agendamento", description: "", icon: "fas fa-bus", isDefault: true },
+      { id: 'cadunico', title: "Consulta Cadastro Único", url: "https://cadunico.dataprev.gov.br/#/home", description: "", icon: "fas fa-clipboard-list", isDefault: true },
+      { id: 'leite-filho', title: "Leite do Meu Filho", url: "https://ldmf.manaus.am.gov.br/", description: "", icon: "fas fa-baby", isDefault: true },
+      { id: 'auxilio-estadual', title: "Auxílio Estadual", url: "https://portalavancard.virtusinfo.com.br/avancard/pages/index.php", description: "", icon: "fas fa-credit-card", isDefault: true },
+      { id: 'carteira-idoso', title: "Carteira do Idoso", url: "https://carteiraidoso.cidadania.gov.br/", description: "", icon: "fas fa-user-friends", isDefault: true },
+      { id: 'carteira-trabalho', title: "Carteira de Trabalho Digital", url: "https://www.gov.br/pt-br/temas/carteira-de-trabalho-digital", description: "", icon: "fas fa-briefcase", isDefault: true },
+      { id: 'bolsa-familia', title: "Bolsa Família e Pé-de-Meia", url: "https://cidadao.caixa.gov.br/#/frontpage", description: "", icon: "fas fa-coins", isDefault: true },
+      { id: 'cpf-menor', title: "1ª Via CPF (Menor)", url: "https://servicos.receita.fazenda.gov.br/servicos/cpf/inscricaopublica/inscricao.asp", description: "", icon: "fas fa-baby", isDefault: true },
+      { id: 'cpf-2a-via', title: "2ª Via CPF", url: "https://servicos.receita.fazenda.gov.br/servicos/cpf/impressaocomprovante/consultaimpressao.asp", description: "", icon: "fas fa-file-alt", isDefault: true },
+      { id: 'tre-autoatendimento', title: "Autoatendimento TRE", url: "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral#/", description: "", icon: "fas fa-vote-yea", isDefault: true },
+      { id: 'acompanhar-rg', title: "Acompanhar RG", url: "https://amcin.e-instituto.com.br/Vsoft.iDSPS.Agendamento", description: "", icon: "fas fa-id-card", isDefault: true },
+      { id: 'alterar-cpf', title: "Alterar dados do CPF", url: "https://servicos.receita.fazenda.gov.br/servicos/cpf/alterar/default.asp", description: "", icon: "fas fa-file-alt", isDefault: true },
+      { id: 'consulta-cpf-receita', title: "Consulta CPF na Receita", url: "https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp", description: "", icon: "fas fa-file-alt", isDefault: true },
+      { id: 'matriculas-escolares', title: "Matrículas Escolares", url: "https://matriculas.am.gov.br/pt-br", description: "", icon: "fas fa-school", isDefault: true },
+      { id: 'gov-br', title: "Portal Gov.br", url: "https://www.gov.br/pt-br", description: "", icon: "fas fa-globe", isDefault: true },
+      { id: 'delegacia-virtual', title: "Delegacia Virtual", url: "https://delegaciavirtual.sinesp.gov.br/portal/", description: "", icon: "fas fa-shield-alt", isDefault: true },
+      { id: 'processos-tjam', title: "Consulta Processos TJAM", url: "https://consultasaj.tjam.jus.br/esaj/portal.do?servico=810100", description: "", icon: "fas fa-balance-scale", isDefault: true },
+      { id: 'cnj-mandados', title: "CNJ - Mandados", url: "https://portalbnmp.cnj.jus.br/#/captiva/", description: "", icon: "fas fa-gavel", isDefault: true },
+      { id: 'projudi-tjam', title: "PROJUDI TJAM", url: "https://projudi.tjam.jus.br/projudi/", description: "", icon: "fas fa-balance-scale", isDefault: true },
+      { id: 'consultar-sugestoes', title: "Consultar Sugestões", url: "https://script.google.com/macros/s/AKfycbxt8BkfYu7qjYZnZZbaslJT7hsa4JVKswYkZVOdRLOEav22A5K5w4Y3sErKztFQtgP-/exec", description: "", icon: "fas fa-chart-bar", isDefault: true }
+    ];
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', function() {
+      initializeApp();
+    });
+
+    function initializeApp() {
+      loadLinks();
+      updateVisitCounter();
+      setupEventListeners();
+      addFadeInAnimation(); // Ensure this is called after links are loaded
+    }
+
+    function loadLinks() {
+      // Initialize with default links if no links exist in localStorage
+      let links = JSON.parse(localStorage.getItem('publicLinks'));
+      if (!links || links.length === 0) {
+        links = defaultLinks;
+        localStorage.setItem('publicLinks', JSON.stringify(links));
+      } else {
+        // Ensure all default links are present and marked as isDefault: true
+        const existingLinkIds = new Set(links.map(link => link.id));
+        defaultLinks.forEach(defaultLink => {
+          if (!existingLinkIds.has(defaultLink.id)) {
+            links.push(defaultLink);
+          } else {
+            // Update isDefault flag for existing default links
+            const index = links.findIndex(link => link.id === defaultLink.id);
+            if (index !== -1) {
+              links[index].isDefault = true;
+            }
+          }
+        });
+        localStorage.setItem('publicLinks', JSON.stringify(links));
+      }
+      displayLinks(links);
+    }
+
+    function displayLinks(links) {
+      const grid = document.getElementById('linksGrid');
+      grid.innerHTML = '';
+       
+      links.forEach((link, index) => {
+        const linkCard = createLinkCard(link, index);
+        grid.appendChild(linkCard);
+      });
+    }
+
+    function createLinkCard(link, index) {
+      const card = document.createElement('div');
+      card.className = 'link-card fade-in';
+      card.innerHTML = `
+        <a href="${link.url}" target="_blank" rel="noopener noreferrer">
+          <i class="icon ${link.icon}"></i>
+          <i class="fas fa-external-link-alt external-link"></i>
+          <h3>${link.title}</h3>
+          ${link.description ? `<p>${link.description}</p>` : ''}
+        </a>
+      `;
+      return card;
+    }
+
+    function setupEventListeners() {
+      // Busca
+      document.getElementById('searchInput').addEventListener('input', filterLinks);
+       
+      // Seletor de ícones
+      document.querySelectorAll('.icon-option').forEach(option => {
+        option.addEventListener('click', function() {
+          document.querySelectorAll('.icon-option').forEach(opt => opt.classList.remove('selected'));
+          this.classList.add('selected');
+        });
+      });
+
+      // Formulários
+      document.getElementById('addLinkForm').addEventListener('submit', handleAddLink);
+      document.getElementById('suggestionForm').addEventListener('submit', handleSuggestion);
+
+      // Fechar modal clicando fora
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeModal(this.id);
+          }
+        });
+      });
+    }
+
+    function filterLinks(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const links = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+       
+      if (searchTerm === '') {
+        displayLinks(links);
+        return;
+      }
+
+      const filteredLinks = links.filter(link => 
+        link.title.toLowerCase().includes(searchTerm) ||
+        link.description.toLowerCase().includes(searchTerm)
+      );
+       
+      displayLinks(filteredLinks);
+    }
+
+    function handleAddLink(e) {
+      e.preventDefault();
+       
+      const title = document.getElementById('linkTitle').value;
+      const url = document.getElementById('linkUrl').value;
+      const description = document.getElementById('linkDescription').value;
+      const selectedIcon = document.querySelector('.icon-option.selected').dataset.icon;
+
+      // Generate a simple unique ID for the new link
+      const newId = 'custom-' + Date.now();
+
+      const newLink = {
+        id: newId, // Add ID
+        title,
+        url,
+        description,
+        icon: selectedIcon,
+        isDefault: false // Mark as not a default link
+      };
+
+      let links = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+      links.push(newLink);
+      localStorage.setItem('publicLinks', JSON.stringify(links));
+
+      document.getElementById('addLinkSuccess').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('addLinkSuccess').classList.remove('show');
+      }, 3000);
+
+      document.getElementById('addLinkForm').reset();
+      document.querySelectorAll('.icon-option').forEach(opt => opt.classList.remove('selected'));
+      document.querySelector('.icon-option').classList.add('selected');
+
+      loadLinks();
+
+      setTimeout(() => {
+        closeModal('addLinkModal');
+      }, 2000);
+    }
+
+    function handleSuggestion(e) {
+      e.preventDefault();
+       
+      const name = document.getElementById('suggestionName').value;
+      const suggestion = document.getElementById('suggestionText').value;
+
+      const url = "https://script.google.com/macros/s/AKfycbxt8BkfYu7qjYZnZZbaslJT7hsa4JVKswYkZVOdRLOEav22A5K5w4Y3sErKztFQtgP-/exec";
+      const params = `?nome=${encodeURIComponent(name)}&sugestao=${encodeURIComponent(suggestion)}`;
+
+      fetch(url + params)
+        .then(response => response.text())
+        .then(() => {
+          document.getElementById('suggestionSuccess').classList.add('show');
+          setTimeout(() => {
+            document.getElementById('suggestionSuccess').classList.remove('show');
+          }, 3000);
+
+          document.getElementById('suggestionForm').reset();
+
+          setTimeout(() => {
+            closeModal('suggestionModal');
+          }, 2000);
+        })
+        .catch(error => {
+          console.error('Erro ao enviar sugestão:', error);
+          alert('Erro ao enviar sugestão. Tente novamente.');
+        });
+    }
+
+    function updateVisitCounter() {
+      let visits = parseInt(localStorage.getItem('visitCounter')) || 0;
+      visits++;
+      localStorage.setItem('visitCounter', visits);
+       
+      const counter = document.getElementById('visitCounter');
+      counter.innerHTML = `
+        <i class="fas fa-eye"></i> Total de visitas: <strong>${visits.toLocaleString()}</strong> | 
+        <i class="fas fa-link"></i> Links disponíveis: <strong>${(JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks).length}</strong>
+      `;
+    }
+
+    function openAddLinkModal() {
+      document.getElementById('addLinkModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openSuggestionModal() {
+      document.getElementById('suggestionModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // New: Function to open Manage Links Modal
+    function openManageLinksModal() {
+      document.getElementById('manageLinksModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      populateManageLinksList(); // Populate the list when the modal opens
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('show');
+      document.body.style.overflow = 'auto';
+      // Hide any success/error messages when closing modal
+      document.getElementById('addLinkSuccess').classList.remove('show');
+      document.getElementById('suggestionSuccess').classList.remove('show');
+      document.getElementById('deleteLinkSuccess').classList.remove('show');
+      document.getElementById('deleteLinkError').classList.remove('show');
+    }
+
+    function addFadeInAnimation() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationDelay = `${Math.random() * 0.3}s`;
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target); // Unobserve once animated
+          }
+        });
+      }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Atalhos de teclado
+    document.addEventListener('keydown', function(e) {
+      // ESC para fechar modais
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.show').forEach(modal => {
+          closeModal(modal.id);
+        });
+      }
+       
+      // Ctrl/Cmd + K para focar na busca
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+    });
+
+    // PWA - Service Worker (funcionalidade básica)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // Funcionalidade básica de cache pode ser implementada aqui
+        console.log('PWA ready');
+      });
+    }
+
+    // Animação de carregamento para links externos
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a[target="_blank"]');
+      if (link) {
+        const card = link.closest('.link-card');
+        if (card) {
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            card.style.transform = '';
+          }, 150);
+        }
+      }
+    });
+
+    // New: Function to populate the list in "Manage Links" modal
+    function populateManageLinksList() {
+      const listContainer = document.getElementById('manageLinksList');
+      listContainer.innerHTML = ''; // Clear previous list
+
+      const links = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+
+      if (links.length === 0) {
+        listContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">Nenhum link para gerenciar.</p>';
+        return;
+      }
+
+      links.forEach(link => {
+        const listItem = document.createElement('div');
+        listItem.className = 'manage-links-list-item';
+        listItem.innerHTML = `
+          <span><i class="${link.icon}" style="margin-right: 0.5rem; color: var(--primary-color);"></i>${link.title}</span>
+          <button class="delete-btn" data-id="${link.id}" ${link.isDefault ? 'disabled title="Não é possível remover links padrão"' : ''}>
+            <i class="fas fa-trash"></i>
+          </button>
+        `;
+        listContainer.appendChild(listItem);
+      });
+
+      // Add event listeners to delete buttons
+      listContainer.querySelectorAll('.delete-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const linkId = this.dataset.id;
+          deleteLink(linkId);
+        });
+      });
+    }
+
+    // New: Function to delete a link
+    function deleteLink(id) {
+      let links = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+      const initialLength = links.length;
+
+      // Find the index of the link to delete
+      const indexToDelete = links.findIndex(link => link.id === id);
+
+      if (indexToDelete !== -1) {
+        // Prevent deletion of default links (unless you want to allow it)
+        if (links[indexToDelete].isDefault) {
+          document.getElementById('deleteLinkError').classList.add('show');
+          setTimeout(() => {
+            document.getElementById('deleteLinkError').classList.remove('show');
+          }, 3000);
+          return;
+        }
+
+        links.splice(indexToDelete, 1); // Remove the link
+        localStorage.setItem('publicLinks', JSON.stringify(links)); // Save updated links
+
+        document.getElementById('deleteLinkSuccess').classList.add('show');
+        setTimeout(() => {
+          document.getElementById('deleteLinkSuccess').classList.remove('show');
+        }, 3000);
+
+        // Refresh both the main grid and the manage links list
+        loadLinks();
+        populateManageLinksList();
+        updateVisitCounter();
+      }
+    }
+
+    // Função para exportar links (funcionalidade adicional)
+    function exportLinks() {
+      const links = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+      const dataStr = JSON.stringify(links, null, 2);
+      const dataBlob = new Blob([dataStr], {type: 'application/json'});
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'links-utilidade-publica.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      alert('Links exportados com sucesso!');
+    }
+
+    // Função para importar links (funcionalidade adicional)
+    function importLinks(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const importedLinks = JSON.parse(e.target.result);
+            if (Array.isArray(importedLinks)) {
+              // Merge imported links with existing ones, preserving default status and uniqueness
+              let currentLinks = JSON.parse(localStorage.getItem('publicLinks')) || defaultLinks;
+              const currentLinkIds = new Set(currentLinks.map(link => link.id));
+
+              importedLinks.forEach(importedLink => {
+                if (!importedLink.id) { // Ensure imported links have an ID
+                  importedLink.id = 'imported-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9);
+                }
+                // If it's a default link in the import, make sure its isDefault is true
+                const isDefaultInDefaultList = defaultLinks.some(dl => dl.id === importedLink.id);
+                if (isDefaultInDefaultList) {
+                    importedLink.isDefault = true;
+                } else {
+                    importedLink.isDefault = false; // Custom imported links are not default
+                }
+                
+                if (!currentLinkIds.has(importedLink.id)) {
+                  currentLinks.push(importedLink);
+                } else {
+                    // Update existing links if needed, maybe based on a timestamp or version
+                    // For now, if ID exists, we won't overwrite unless specified
+                }
+              });
+
+              localStorage.setItem('publicLinks', JSON.stringify(currentLinks));
+              loadLinks();
+              updateVisitCounter();
+              populateManageLinksList();
+              alert('Links importados com sucesso!');
+            } else {
+              alert('Formato de arquivo inválido. O arquivo JSON deve conter um array de links.');
+            }
+          } catch (error) {
+            console.error('Erro ao importar arquivo:', error);
+            alert('Erro ao importar arquivo. Verifique se o formato está correto.');
+          }
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    // Função para resetar links (voltar ao padrão)
+    function resetLinks() {
+      if (confirm('Tem certeza que deseja resetar todos os links para o padrão? Isso removerá todos os links personalizados e restaurará os originais.')) {
+        localStorage.setItem('publicLinks', JSON.stringify(defaultLinks));
+        loadLinks();
+        updateVisitCounter();
+        populateManageLinksList(); // Refresh the management list
+        alert('Links resetados com sucesso!');
+      }
+    }
+  </script>
+</body>
+</html>
